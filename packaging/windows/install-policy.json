@@ -1,0 +1,81 @@
+{
+  "id": "nexideck",
+  "name": "NexiDeck",
+  "upgradeCode": "6F9C69E7-7825-40D2-BF26-C274DA676425",
+  "sources": [
+    "nexideck.wxs"
+  ],
+  "icon": "assets/app-icon/nexideck.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "NOTICE",
+    "nexideck-cli.exe",
+    "nexideck.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\Applications\\nexideck.exe",
+      "FriendlyAppName",
+      "NexiDeck"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\nexideck.exe\\shell\\open\\command",
+      "",
+      "\"[#DeckcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\nexideck.exe\\SupportedTypes",
+      ".nexideck",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\nexideck.exe\\SupportedTypes",
+      ".pptx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\nexideck.exe\\SupportedTypes",
+      ".potx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\nexideck.exe\\SupportedTypes",
+      ".ppsx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.pptx\\OpenWithProgids",
+      "NexiDeck.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.potx\\OpenWithProgids",
+      "NexiDeck.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.ppsx\\OpenWithProgids",
+      "NexiDeck.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\nexideck.exe",
+      "",
+      "[#DeckcraftExe]"
+    ]
+  ],
+  "mode": "dualScope"
+}
