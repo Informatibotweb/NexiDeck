@@ -35,12 +35,48 @@ jobs:
           rm -f stage/NexiDeck/*.d
           cp LICENSE-MIT LICENSE-APACHE NOTICE assets/app-icon/nexideck-1024.png stage/NexiDeck/
           cd stage && if [ "$RUNNER_OS" = "Linux" ]; then tar -czf ../NexiDeck-${{ matrix.label }}.tar.gz NexiDeck; else 7z a ../NexiDeck-${{ matrix.label }}.zip NexiDeck >/dev/null || zip -r ../NexiDeck-${{ matrix.label }}.zip NexiDeck; fi
+      - name: Package .deb (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${GITHUB_REF_NAME#v}"
+          case "$VER" in [0-9]*) ;; *) VER=1.0.0 ;; esac
+          ROOT=debroot
+          rm -rf "$ROOT"
+          install -Dm755 target/release/nexideck "$ROOT/usr/bin/nexideck"
+          install -Dm755 target/release/nexideck-cli "$ROOT/usr/bin/nexideck-cli"
+          install -Dm644 packaging/linux/app.nexiquar.nexideck.desktop "$ROOT/usr/share/applications/app.nexiquar.nexideck.desktop"
+          for s in 256 512; do install -Dm644 "assets/app-icon/hicolor/${s}x${s}/apps/app.nexiquar.nexideck.png" "$ROOT/usr/share/icons/hicolor/${s}x${s}/apps/app.nexiquar.nexideck.png"; done
+          install -Dm644 assets/app-icon/hicolor/scalable/apps/app.nexiquar.nexideck.svg "$ROOT/usr/share/icons/hicolor/scalable/apps/app.nexiquar.nexideck.svg" || true
+          install -Dm644 LICENSE-MIT "$ROOT/usr/share/doc/nexideck/LICENSE-MIT"
+          install -Dm644 LICENSE-APACHE "$ROOT/usr/share/doc/nexideck/LICENSE-APACHE"
+          install -Dm644 NOTICE "$ROOT/usr/share/doc/nexideck/NOTICE"
+          mkdir -p "$ROOT/DEBIAN"
+          cat > "$ROOT/DEBIAN/control" <<EOF
+          Package: nexideck
+          Version: $VER
+          Section: office
+          Priority: optional
+          Architecture: amd64
+          Maintainer: Nexiquar
+          Depends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libasound2 | libasound2t64, libvulkan1 | libegl1
+          Recommends: libwayland-egl1, libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal
+          Homepage: https://github.com/Informatibotweb/NexiDeck
+          Description: NexiDeck by Nexiquar - native presentation app
+           Open-source native presentation app: themes, layouts, shapes, pictures,
+           tables, charts, transitions and animations; opens and saves PowerPoint
+           (.pptx) files with a full-screen slide show. Includes nexideck-cli.
+          EOF
+          dpkg-deb --build --root-owner-group "$ROOT" "NexiDeck_${VER}_amd64.deb"
+          dpkg-deb --info "NexiDeck_${VER}_amd64.deb"
       - uses: actions/upload-artifact@v4
         with:
           name: NexiDeck-${{ matrix.label }}
           path: |
             NexiDeck-*.tar.gz
             NexiDeck-*.zip
+            NexiDeck_*.deb
           if-no-files-found: error
   web:
     runs-on: ubuntu-latest
