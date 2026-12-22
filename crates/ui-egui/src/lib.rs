@@ -15,6 +15,14 @@ macro_rules! tl {
 /// NexiDeck's identity for the update prompt and installed application menu.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
+    id: "nexideck",
+    name: "NexiDeck",
+    tagline: "Presentations and slide shows",
+    repo: "Informatibotweb/NexiDeck",
+    former_ids: &[],
+    former_names: &[],
+    developer: "Nexiquar",
+    bundle_id_override: Some("app.nexiquar.nexideck"),
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/app.nexiquar.nexideck.png")),
     accent: Some([0xf0, 0x7a, 0x1e]),
     ..craft::update::suite::DECKCRAFT

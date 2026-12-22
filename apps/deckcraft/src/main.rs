@@ -480,7 +480,7 @@ fn main() -> eframe::Result {
             }
             if !nightly {
                 // Nightly is managed by Nexiquar: no self-update prompt or stable feed.
-                app.enable_update_checks();
+                // Nexiquar: no update popup at startup (manual check stays in Help)
             }
             // Finder can't make an app the default for a file type while it runs from a disk image
             // or a quarantine location (#1305). A standing notice, not a status message: opening
