@@ -116,6 +116,8 @@ pub enum Nav {
     Page(Page),
     /// Saves the active presentation.
     Save,
+    /// Saves the active presentation encrypted to NexiCloud/NexiDrive.
+    NexiCloud,
     /// Requests closing the active presentation.
     Close,
     /// Opens preferences above the File view.
@@ -127,6 +129,7 @@ impl Nav {
         match self {
             Nav::Page(p) => p.label(),
             Nav::Save => "Save",
+            Nav::NexiCloud => crate::nexicloud::BUTTON_LABEL,
             Nav::Close => "Close",
             Nav::Options => "Options",
         }
@@ -136,6 +139,7 @@ impl Nav {
         match self {
             Nav::Page(p) => p.icon(),
             Nav::Save => Icon::Save,
+            Nav::NexiCloud => Icon::Share,
             Nav::Close => Icon::File,
             Nav::Options => Icon::Settings,
         }
@@ -146,7 +150,7 @@ impl Nav {
 pub fn entries(has_doc: bool) -> (Vec<Nav>, Vec<Nav>, Vec<Nav>) {
     let first = vec![Nav::Page(Page::Home), Nav::Page(Page::New), Nav::Page(Page::Open)];
     let document = if has_doc {
-        vec![Nav::Page(Page::Info), Nav::Save, Nav::Page(Page::SaveAs), Nav::Page(Page::Print), Nav::Page(Page::Export), Nav::Close]
+        vec![Nav::Page(Page::Info), Nav::Save, Nav::NexiCloud, Nav::Page(Page::SaveAs), Nav::Page(Page::Print), Nav::Page(Page::Export), Nav::Close]
     } else {
         Vec::new()
     };
@@ -281,6 +285,10 @@ fn act(app: &mut SlideApp, nav: Nav, current: Page) -> Option<Page> {
             app.save();
             let saved = app.session.active().is_some_and(|d| !d.is_dirty());
             if saved || web { None } else { Some(current) }
+        }
+        Nav::NexiCloud => {
+            crate::nexicloud::open(app);
+            Some(current)
         }
         Nav::Close => {
             app.close_presentation();

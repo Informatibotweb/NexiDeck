@@ -211,6 +211,10 @@ pub(super) fn save_as(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs:
     if let Some((_, _, detail)) = SAVE_TYPES.iter().find(|entry| entry.0 == bs.file_type) {
         Text::new(tl!(*detail)).shade(Shade::Muted).show(ui);
     }
+    // NexiCloud: the presentation as an encrypted .pptx in NexiDrive.
+    if Button::new(crate::nexicloud::BUTTON_LABEL).tooltip("Salva la presentazione come .pptx cifrato nel tuo NexiDrive.").show(ui).clicked() {
+        crate::nexicloud::open(app);
+    }
 }
 
 pub(super) fn pdf_resolution_checkbox(ui: &mut Ui, smaller: &mut bool) {

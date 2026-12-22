@@ -28,12 +28,23 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }
 web-time = { workspace = true }
+# NexiCloud save (`src/nexicloud.rs`): the Nexiquar Drive protocol's AES-256-GCM
+# (nexqenc-v1) and SHA-256/HMAC/PBKDF2 account-key derivation, on desktop and web.
+aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc"] }
+sha2 = { version = "0.11", default-features = false }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 # Agents in the open window (`src/agents.rs`): the Nexiquar's switch, the link host with its control
 # server and the Agents page of Preferences (`automation-agents`), and the default agent folder (`control-agents`).
 craft = { workspace = true, features = ["update", "automation-agents", "control-agents"] }
 craft-update = { workspace = true }
+# NexiCloud save on the desktop: HTTPS to the Telegram Bot API (same ureq/rustls stack
+# craft-update already brings in), OS randomness for file keys and nonces, and the
+# wall clock for index timestamps.
+ureq = { version = "3.5", default-features = false, features = ["rustls-no-provider", "platform-verifier", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+getrandom = "0.4"
+chrono = { workspace = true, features = ["clock"] }
 
 [dev-dependencies]
 craft = { workspace = true, features = ["screen-testing"] }
@@ -47,3 +58,12 @@ memory-stats = "1.2.0"
 [build-dependencies]
 serde_json = { workspace = true }
 toml = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# NexiCloud save in the browser: fetch + WebCrypto randomness (`src/nexicloud.rs`),
+# and `Utc::now()` for index timestamps.
+web-sys = { version = "0.3", features = ["Window", "Navigator", "Performance", "Crypto", "Request", "RequestInit", "Headers", "Response"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+chrono = { workspace = true, features = ["wasmbind"] }

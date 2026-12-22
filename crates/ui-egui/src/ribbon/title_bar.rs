@@ -32,6 +32,8 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
                 .icon(Icon::CommentsBubble.id())
                 .icon_only()
                 .show(ui);
+            // Save the presentation encrypted to NexiCloud/NexiDrive (also in File backstage).
+            Button::command(CommandRef::new("ui.nexiCloud")).label(crate::nexicloud::BUTTON_LABEL).show(ui);
             Button::command(CommandRef::new("show.fromCurrent")).label(tl!("  Present  ").trim()).variant(Variant::PRIMARY).show(ui);
             IconButton::command(Icon::Search.id(), "app.palette").label(tl!("Search commands")).show(ui);
         },

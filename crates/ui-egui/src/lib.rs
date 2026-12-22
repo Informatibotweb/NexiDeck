@@ -43,6 +43,7 @@ pub mod i18n;
 pub mod icons;
 pub mod media;
 pub mod menus;
+pub mod nexicloud;
 pub mod opening;
 pub mod os_window;
 pub mod panels;
@@ -223,6 +224,8 @@ pub struct SlideApp {
     pub last_font_color: Option<deckcraft_model::ColorRef>,
     /// Table border pen parameters for `table.borders`.
     pub table_pen: Value,
+    /// "☁ Salva su NexiCloud": the dialog and its in-flight encrypted save to NexiDrive.
+    pub nexicloud: nexicloud::State,
     /// The open presentations and their engine state.
     pub session: Session,
     /// The browser presenter connection.

@@ -337,6 +337,9 @@ impl SlideApp {
             }
             "app.insertVideoDialog" => self.pick_and_insert("video", "insert.video"),
             "app.saveAsDialog" => self.save_as_dialog("deckcraft"),
+            // Opens the "☁ Salva su NexiCloud" dialog; the person types the Nexiquar
+            // credentials there (masked, never saved, never command params).
+            "ui.nexiCloud" | "file.saveNexiCloud" => crate::nexicloud::open(self),
             "app.exportDialog" => self.open_dialog("export", p.clone()),
             "app.pasteSpecial" => self.open_dialog("pasteSpecial", p.clone()),
             "app.browseThemeDialog" => {

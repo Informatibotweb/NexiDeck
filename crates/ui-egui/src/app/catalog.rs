@@ -74,6 +74,11 @@ pub static UI_COMMANDS: &[UiCommand] = &[
     UiCommand { id: "app.reuseSlidesDialog", label: "Reuse Slides…", params: "{keepFormatting?: bool, path?: string}" },
     UiCommand { id: "app.insertVideoDialog", label: "Video from File…", params: "{}" },
     UiCommand { id: "app.saveAsDialog", label: "Save As…", params: "{}" },
+    UiCommand {
+        id: "ui.nexiCloud",
+        label: "☁ Salva su NexiCloud",
+        params: "{}: opens the NexiCloud save dialog; credentials are typed there, never passed as params",
+    },
     UiCommand { id: "app.exportDialog", label: "Export…", params: "{}" },
     UiCommand { id: "app.browseThemeDialog", label: "Browse for Themes…", params: "{}" },
     UiCommand { id: "app.compareDialog", label: "Compare…", params: "{}" },
@@ -216,7 +221,7 @@ pub(crate) fn build(session: &Session, generation: u64) -> Result<AppCatalog, St
 
 /// Whether an id belongs to an app UI command.
 pub fn is_ui_command(id: &str) -> bool {
-    UI_COMMANDS.iter().any(|row| row.id == id)
+    id == "file.saveNexiCloud" || UI_COMMANDS.iter().any(|row| row.id == id)
 }
 
 /// The engine id corresponding to a framework edit command.

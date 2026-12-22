@@ -7,7 +7,7 @@ use super::state::{FilePlace, FilePurpose, LocatedPlace, RECENT_MAX, ViewMode};
 use super::updates_ui;
 use super::{
     AnimPreview, FileTarget, HashMap, InputTarget, Perf, Platform, Session, SlideApp, Target, UiRequest, Value, backstage, dialogs, doc_window, json,
-    media, menus, preview, qat, ribbon, show, sorter, status, toast,
+    media, menus, nexicloud, preview, qat, ribbon, show, sorter, status, toast,
 };
 use craft::ui::contract::{Bind, CommandSet as _, Tracked};
 use craft::ui::runtime::commands::{CommandGate, CommandInput};
@@ -180,6 +180,7 @@ impl SlideApp {
             last_outline: json!("tx1"),
             last_font_color: None,
             table_pen: json!({"width": 1.0}),
+            nexicloud: Default::default(),
             session,
             services: Services::default(),
             ui: saved.ui,
@@ -416,6 +417,8 @@ impl SlideApp {
         if WindowHost::of(ctx).injected_idle() {
             self.drain_intake(ctx);
             self.poll_opening();
+            // A finished NexiCloud save reports here, in the window it was started from.
+            nexicloud::poll(self, ctx);
             #[cfg(not(target_arch = "wasm32"))]
             updates_ui::tick(self, ctx);
             self.take_file_answers();
@@ -542,6 +545,7 @@ impl SlideApp {
         }
         self.drain_requests();
         dialogs::pump(self, &ctx);
+        nexicloud::show(self, &ctx);
         self.sync_settings();
         let now = web_time::Instant::now();
         let saved = self.store.tick(now);
